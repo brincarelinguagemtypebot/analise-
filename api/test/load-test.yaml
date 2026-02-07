@@ -1,0 +1,37 @@
+# Arquivo de configuração para testes de carga com Artillery
+config:
+  target: "http://localhost:4000"  # Altere para a URL do seu ambiente de teste
+  phases:
+    - duration: 60  # Teste por 60 segundos
+      arrivalRate: 5  # 5 requisições por segundo
+      name: "Carga Normal"
+    - duration: 30  # Teste por 30 segundos
+      arrivalRate: 10  # 10 requisições por segundo
+      name: "Carga Alta"
+    - duration: 10  # Teste por 10 segundos
+      arrivalRate: 20  # 20 requisições por segundo
+      name: "Pico de Carga"
+
+scenarios:
+  - name: "Teste de Requisições à API de IA"
+    weight: 80  # 80% das requisições
+    flow:
+      - post:
+          url: "/api/ask"
+          json:
+            prompt: "Qual é a cor do céu?"
+            provider: "webllm"
+          headers:
+            Content-Type: "application/json"
+          expect:
+            - statusCode: 200
+            - contentType: "application/json"
+
+  - name: "Teste de Requisições à API de Status"
+    weight: 20  # 20% das requisições
+    flow:
+      - get:
+          url: "/api/status"
+          expect:
+            - statusCode: 200
+            - contentType: "application/json"
