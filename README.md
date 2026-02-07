@@ -8,7 +8,13 @@ Este projeto implementa um sistema de IA com as seguintes características:
 - Sistema DDNS com DuckDNS e circuit breaker
 - Monitoramento e logging
 
-## Arquitetura
+## 🚀 Demonstração Online
+
+O projeto está implantado e disponível nos seguintes endereços:
+- **Frontend**: https://seu-usuario.github.io/projeto-ia (substitua com seu nome de usuário do GitHub)
+- **API**: https://projeto-ia-api.vercel.app (ou seu domínio do Vercel/Render)
+
+## 🏗️ Arquitetura
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
@@ -27,7 +33,7 @@ Este projeto implementa um sistema de IA com as seguintes características:
                        └──────────────────┘
 ```
 
-## Tecnologias Utilizadas
+## 🛠️ Tecnologias Utilizadas
 
 - **Frontend**: HTML, CSS, JavaScript, WebLLM
 - **API**: Node.js, Express, Zod (validação), Pino (logging)
@@ -35,7 +41,7 @@ Este projeto implementa um sistema de IA com as seguintes características:
 - **Segurança**: Helmet, CORS, Rate Limiting
 - **DDNS**: DuckDNS com circuit breaker
 
-## Instalação e Execução Local
+## 📦 Instalação e Execução Local
 
 ### Frontend
 
@@ -56,45 +62,65 @@ npm run dev
 
 A API estará disponível em `http://localhost:4000`
 
-## Deploy
+## ☁️ Deploy em Produção
 
-### Frontend no GitHub Pages
+### 1. Preparar o Repositório
 
-1. Faça o push do código para um repositório no GitHub
-2. Acesse as configurações do repositório
-3. Em "Pages", selecione a branch `main` e a pasta `/root` ou `/docs`
-4. O site estará disponível em `https://seu-usuario.github.io/seu-repositorio`
+1. Crie um repositório no GitHub chamado `projeto-ia`
+2. Adicione o código local ao repositório remoto:
 
-### API no Vercel
+```bash
+git remote add origin https://github.com/seu-usuario/projeto-ia.git
+git branch -M main
+git push -u origin main
+```
 
-1. Instale o CLI do Vercel: `npm i -g vercel`
-2. Navegue até a pasta da API: `cd api`
-3. Execute `vercel` e siga as instruções
-4. O serviço estará disponível em uma URL do Vercel
+### 2. Deploy da API no Vercel
 
-### API no Render
+1. Acesse [vercel.com](https://vercel.com) e crie uma conta
+2. Instale o CLI do Vercel: `npm i -g vercel`
+3. Navegue até a pasta da API: `cd api`
+4. Execute `vercel` e siga as instruções:
+   - Escolha seu projeto ou crie um novo
+   - Defina o framework como "Other Serverless Frameworks" ou deixe em branco
+   - Defina o diretório de saída (output dir) como `.`
+   - Adicione as variáveis de ambiente:
+     - `INFURA_PROJECT_ID`
+     - `INFURA_PROJECT_SECRET`
+     - `DUCKDNS_DOMAIN`
+     - `DUCKDNS_TOKEN`
 
-1. Crie uma conta no Render
-2. Crie um novo serviço Web Service
-3. Conecte ao seu repositório GitHub
-4. Defina o ambiente como Node.js
-5. Defina o comando de início como `npm start`
-6. Adicione as variáveis de ambiente necessárias
+5. O Vercel fornecerá uma URL como `https://projeto-ia-api.vercel.app`
 
-## Variáveis de Ambiente
+### 3. Deploy do Frontend no GitHub Pages
 
-### API
+1. No seu repositório GitHub, vá para `Settings` > `Pages`
+2. Em "Source", selecione "Deploy from a branch"
+3. Escolha a branch `main` e a pasta `/root` ou `/docs`
+4. Clique em "Save"
+5. O site estará disponível em `https://seu-usuario.github.io/projeto-ia`
+
+### 4. Configurar Variáveis de Ambiente
+
+#### Para a API (no Vercel/Render):
 
 - `PORT`: Porta onde a API será executada (padrão: 4000)
 - `NODE_ENV`: Ambiente (development/production)
 - `LOG_LEVEL`: Nível de logging (info/debug/error)
-- `ALLOWED_ORIGIN`: Origem permitida para CORS (padrão: http://localhost:3000)
+- `ALLOWED_ORIGIN`: Origem permitida para CORS (ex: `https://seu-usuario.github.io`)
 - `INFURA_PROJECT_ID`: ID do projeto Infura para IPFS
 - `INFURA_PROJECT_SECRET`: Secret do projeto Infura para IPFS
 - `DUCKDNS_DOMAIN`: Domínio DuckDNS
 - `DUCKDNS_TOKEN`: Token de autenticação DuckDNS
 
-## Rotas da API
+#### Para o Frontend (atualizar URLs):
+
+No arquivo `frontend/src/modelRunner.js`, atualize a URL do fallback:
+```javascript
+fallbackUrl: "https://projeto-ia-api.vercel.app/api/ask", // substitua pela URL da sua API
+```
+
+### 5. Rotas da API
 
 - `GET /` - Status do servidor
 - `POST /api/ask` - Interagir com a IA
@@ -102,7 +128,19 @@ A API estará disponível em `http://localhost:4000`
 - `GET /api/ddns/update` - Atualizar DNS DuckDNS
 - `GET /api/ddns/status` - Status do DDNS
 
-## Estrutura do Projeto
+## 🧪 Testes
+
+O projeto inclui testes unitários, de integração e E2E:
+
+```bash
+# Na pasta api
+npm test
+
+# Para testes E2E com Playwright
+npx playwright test
+```
+
+## 📁 Estrutura do Projeto
 
 ```
 projeto-ia/
@@ -118,9 +156,15 @@ projeto-ia/
 │   │   └── duckdnsService.js
 │   ├── Dockerfile
 │   └── ...
+├── tests/
+│   └── e2e-test.js
 └── ...
 ```
 
-## Contribuição
+## 🤝 Contribuição
 
 Sinta-se à vontade para abrir issues e pull requests para melhorar o projeto.
+
+## 📄 Licença
+
+MIT
